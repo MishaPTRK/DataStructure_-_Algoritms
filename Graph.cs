@@ -56,7 +56,7 @@ public class Graph
         AdjacencyMatrix[to, from] = 0;
     }
 
-    public GetNeighbots(int vertex)
+    public List<int> GetNeighbors(int vertex)
     {
         if (vertex < 0 || vertex >= Vertices)
         {
@@ -74,7 +74,87 @@ public class Graph
         return neighbors;
     }
 
+    public int GetVertexCount()
+    {
+        return Vertices;
+    }
+
+    public bool HasEdge(int from, int to)
+    {
+        if (from < 0 || from >= Vertices || to < 0 || to >= Vertices)
+        {
+            throw new ArgumentOutOfRangeException("Vertex index is out of range.");
+        }
+        return AdjacencyMatrix[from, to] == 1;
+    }
+
+    public void BreadthFirstSearch(int startVertex)
+    {
+        if (startVertex < 0 || startVertex >= Vertices)
+        {
+            throw new ArgumentOutOfRangeException("Vertex index is out of range.");
+        }
+
+        bool[] visited = new bool[Vertices];
+        Queue<int> queue = new Queue<int>();
+
+        visited[startVertex] = true;
+        queue.Enqueue(startVertex);
+
+        while (queue.Count > 0)
+        {
+            int currentVertex = queue.Dequeue();
+            Console.Write(currentVertex + " ");
+
+            foreach (int neighbor in GetNeighbors(currentVertex))
+            {
+                if (!visited[neighbor])
+                {
+                    visited[neighbor] = true;
+                    queue.Enqueue(neighbor);
+                }
+            }
+        }
+    }
+
+    public void DepthFirstSearch(int startVertex)
+    {
+        if (startVertex < 0 || startVertex >= Vertices)
+        {
+            throw new ArgumentOutOfRangeException("Vertex index is out of range.");
+        }
+
+        bool[] visited = new bool[Vertices];
+        Stack<int> stack = new Stack<int>();
+
+        stack.Push(startVertex);
+
+        while (stack.Count > 0)
+        {
+            int currentVertex = stack.Pop();
+
+            if (!visited[currentVertex])
+            {
+                visited[currentVertex] = true;
+                Console.Write(currentVertex + " ");
+
+                foreach (int neighbor in GetNeighbors(currentVertex))
+                {
+                    if (!visited[neighbor])
+                    {
+                        stack.Push(neighbor);
+                    }
+                }
+            }
+        }
+    }
+
+    
+
 }
+
+
+
 
 
 
