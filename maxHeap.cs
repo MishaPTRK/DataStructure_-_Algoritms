@@ -5,7 +5,7 @@ public class maxHeap
     private int[] items;
     private int count;
 
-    public Heap()
+    public maxHeap()
     {
         items = new int[10];
     }
